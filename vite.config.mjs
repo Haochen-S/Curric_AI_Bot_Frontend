@@ -1,0 +1,15 @@
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+import tailwindcss from "@tailwindcss/vite";
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  server: {
+    open: true,
+    proxy: {
+      "/api": "http://localhost:8000",
+      // Only proxy backend admin API paths (/admin/...), not the SPA route /adminlogin
+      "^/admin/": "http://localhost:8000",
+    },
+  },
+});
